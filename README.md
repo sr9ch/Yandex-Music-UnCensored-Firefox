@@ -51,15 +51,25 @@ npm run build
 
 1. Откройте <https://addons.mozilla.org/developers/addon/api/key/>.
 2. Создайте пару ключей.
-3. Выполните:
+3. Положите их в `~/.config/ymu/amo.env`:
 
 ```bash
-export WEB_EXT_API_KEY='...'
-export WEB_EXT_API_SECRET='...'
+mkdir -p ~/.config/ymu
+chmod 700 ~/.config/ymu
+cat > ~/.config/ymu/amo.env <<'EOF'
+WEB_EXT_API_KEY=...
+WEB_EXT_API_SECRET=...
+EOF
+chmod 600 ~/.config/ymu/amo.env
+```
+
+4. Выполните:
+
+```bash
 npm run sign
 ```
 
-Для самодельных сборок используйте канал `unlisted`. Подписанный XPI появится в `dist/`.
+Для самодельных сборок используется канал `unlisted`. Подписанный XPI появится в `dist/`.
 
 ## Авторство и лицензия
 
