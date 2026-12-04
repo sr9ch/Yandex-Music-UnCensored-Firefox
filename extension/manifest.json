@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "Yandex-Music-UnCensored",
+  "version": "0.4.8.1",
+  "description": "Антицензура, восстановленные треки и оформление штатного интерфейса Яндекс Музыки. Firefox-порт.",
+  "homepage_url": "https://github.com/sr9ch/Yandex-Music-UnCensored-Firefox",
+  "author": "Iakovyt (original), sr9ch (Firefox port)",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yandex-music-uncensored-firefox@sr9ch.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "core.js",
+      "supplemental.js",
+      "capture-worker.js",
+      "worker.js"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Yandex-Music-UnCensored",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://music.yandex.kz/*",
+        "https://music.yandex.by/*",
+        "https://music.yandex.uz/*"
+      ],
+      "js": [
+        "bridge.js",
+        "search.js",
+        "theme.js",
+        "wave-decoration.js",
+        "stage-visual.js",
+        "native-visual.js",
+        "audio-router.js"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "css": [
+        "theme.css",
+        "wave-decoration.css",
+        "native-visual.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://music.yandex.kz/*",
+        "https://music.yandex.by/*",
+        "https://music.yandex.uz/*"
+      ],
+      "js": [
+        "core.js",
+        "player.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

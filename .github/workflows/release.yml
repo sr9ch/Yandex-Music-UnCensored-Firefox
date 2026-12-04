@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Sign with AMO (if secrets are configured)
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+        run: |
+          if [ -n "${WEB_EXT_API_KEY:-}" ] && [ -n "${WEB_EXT_API_SECRET:-}" ]; then
+            npx web-ext sign --source-dir extension --artifacts-dir dist --channel=unlisted
+          else
+            echo "AMO secrets are not configured; publishing an unsigned ZIP."
+          fi
+
+      - name: Add an .xpi copy for unsigned builds
+        run: |
+          for f in dist/*.zip; do
+            [ -e "$f" ] || continue
+            out="${f%.zip}.xpi"
+            [ -e "$out" ] || cp "$f" "$out"
+          done
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

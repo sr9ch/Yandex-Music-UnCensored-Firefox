@@ -1,0 +1,14 @@
+{
+  "name": "yandex-music-uncensored-firefox",
+  "version": "0.4.8.1",
+  "private": true,
+  "description": "Firefox-порт Yandex-Music-UnCensored для Windows, Linux и macOS",
+  "scripts": {
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --artifacts-dir dist --overwrite-dest",
+    "sign": "web-ext sign --source-dir extension --artifacts-dir dist --channel=unlisted"
+  },
+  "devDependencies": {
+    "web-ext": "10.9.0"
+  }
+}
